@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+
+        <aside class="sidebar">
+            <h2 class="brand">TaskFlow</h2>
+
+            <nav aria-label="Task filters">
+                <button class="nav-link active" data-filter="all">
+                    <span>All tasks</span><span class="badge" id="navAll">0</span>
+                </button>
+                <button class="nav-link" data-filter="active">
+                    <span>Active</span><span class="badge" id="navActive">0</span>
+                </button>
+                <button class="nav-link" data-filter="completed">
+                    <span>Completed</span><span class="badge" id="navDone">0</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="header">
+                <div>
+                    <h1 id="pageTitle">All tasks</h1>
+                    <p id="todayLabel">Manage your daily activities</p>
+                </div>
+                <div class="profile" aria-label="Profile">DZ</div>
+            </header>
+
+            <section class="stats" aria-label="Statistics">
+                <div class="stat-card">
+                    <p>Total</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="doneCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pendingCount">0</h2>
+                </div>
+            </section>
+
+            <div class="progress" aria-live="polite">
+                <div class="progress-top">
+                    <span>Progress</span>
+                    <span id="progressText">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+
+            <section class="tasks-section">
+
+                <form class="task-input" id="taskForm" autocomplete="off">
+                    <label class="sr-only" for="taskInput">New task</label>
+                    <input type="text" id="taskInput" placeholder="What do you need to do?" maxlength="120">
+                    <button type="submit" class="btn-primary">Add task</button>
+                </form>
+
+                <ul id="taskList"></ul>
+
+                <p class="empty" id="emptyState" hidden></p>
+
+                <div class="list-footer">
+                    <span id="footerCount"></span>
+                    <button class="btn-link" id="clearDone" type="button">Clear completed</button>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="a.js"></script>
+</body>
+</html>
